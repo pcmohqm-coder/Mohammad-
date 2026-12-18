@@ -27,9 +27,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hi
   animation:enter 1.1s cubic-bezier(.2,.7,.2,1) both;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);
           mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
-.rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .16s linear;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .26s ease;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .rig img.on{opacity:1}
-.rig video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .45s ease;z-index:2;pointer-events:none}
+.rig video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .3s ease;z-index:2;pointer-events:none}
 .rig video.on{opacity:1}
 .rig img.blink{transition:opacity .04s linear;z-index:5}
 .breath{position:absolute;inset:0;animation:breath 5.5s ease-in-out infinite;transform-origin:50% 100%}
@@ -228,26 +228,17 @@ function layout(){
   const r={x:cx,y:h*.42};
   layout.face=r;
 }
-const idle=$('idle');let idleOn=false,idleWait=null;
-function idleStart(){
-  clearTimeout(idleWait);
-  idleWait=setTimeout(()=>{
-    if(pose!=='front')return;
-    idle.currentTime=0;
-    const pr=idle.play();
-    const show=()=>{if(pose==='front'){idle.classList.add('on');idleOn=true}};
-    if(pr&&pr.then)pr.then(show).catch(()=>{});else show();
-  },350);
-}
-function idleStop(){
-  clearTimeout(idleWait);
-  if(!idleOn)return;idleOn=false;idle.classList.remove('on');
-  setTimeout(()=>{if(!idleOn)idle.pause()},480);
-}
-function setPose(p){
-  if(p===pose)return;pose=p;
+/* ویدیوی نفس‌کشیدن همیشه در حال پخش است و فقط وقتی رو‌به‌رو نگاه می‌کند دیده می‌شود (بدون شروع دوباره = بدون پرش) */
+const idle=$('idle');let idleReady=false,lastSet=0,pend=null;
+function videoSync(){idle.classList.toggle('on',idleReady&&pose==='front')}
+function startIdle(){const pr=idle.play();const ok=()=>{idleReady=true;videoSync()};if(pr&&pr.then)pr.then(ok).catch(()=>{});else ok()}
+function setPose(p,force){
+  if(p===pose){clearTimeout(pend);return}
+  const now=performance.now(),wait=lastSet+200-now;
+  if(wait>0&&!force){clearTimeout(pend);pend=setTimeout(()=>setPose(p,true),wait);return}
+  clearTimeout(pend);pose=p;lastSet=now;
   imgs.forEach(i=>i.classList.toggle('on',i.dataset.pose===p));
-  if(p==='front')idleStart();else idleStop();
+  videoSync();
 }
 function look(px,py){
   const f=layout.face,rx=Math.max(220,innerWidth*.22),ry=Math.max(160,innerHeight*.22);
@@ -262,7 +253,18 @@ function look(px,py){
   if(hx&&(!vy||ax>=ay))return setPose(H);
   setPose(V);
 }
-function onMove(x,y){look(x,y);clearTimeout(idleT);idleT=setTimeout(()=>{setPose('front');root.style.setProperty('--px',0);root.style.setProperty('--py',0)},3500)}
+let lastMove=0,glanceId=0;
+function onMove(x,y){lastMove=performance.now();glanceId++;look(x,y);clearTimeout(idleT);idleT=setTimeout(()=>{setPose('front');root.style.setProperty('--px',0);root.style.setProperty('--py',0)},3500)}
+/* نگاه‌های تصادفی: وقتی کاربر کاری نمی‌کند، گاهی به اطراف نگاه می‌کند و دوباره برمی‌گردد */
+const GLANCES=['right','right','right','upright','left','upleft','up','down','downright'];
+function wander(){
+  if(pose==='front'&&!document.hidden&&performance.now()-lastMove>4000){
+    const id=++glanceId,g=GLANCES[Math.floor(Math.random()*GLANCES.length)];
+    setPose(g);
+    setTimeout(()=>{if(id===glanceId)setPose('front')},1100+Math.random()*1400);
+  }
+  setTimeout(wander,3500+Math.random()*5000);
+}
 addEventListener('pointermove',e=>onMove(e.clientX,e.clientY),{passive:true});
 addEventListener('pointerdown',e=>onMove(e.clientX,e.clientY),{passive:true});
 document.querySelectorAll('.card,.socials a').forEach(el=>{
@@ -298,10 +300,11 @@ sbtn.addEventListener('click',()=>{
   music.muted=!music.muted;if(!music.muted&&music.paused)music.play();syncBtn();
 });
 music.addEventListener('ended',syncBtn);music.addEventListener('play',syncBtn);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause();else if(!sbtn.classList.contains('wait')&&!music.ended&&!music.muted)music.play().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)idle.pause();else idle.play().catch(()=>{});if(document.hidden)music.pause();else if(!sbtn.classList.contains('wait')&&!music.ended&&!music.muted)music.play().catch(()=>{})});
 startMusic();
 setTimeout(blink,1800);
-setTimeout(idleStart,900);
+setTimeout(startIdle,700);
+setTimeout(wander,6000);
 </script>
 </body>
 </html>
