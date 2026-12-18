@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1328">
+<title>خدمات دیجیتال محمد | خوش آمدید</title>
+<style>
+@font-face{font-family:'Hasti';src:url('assets/Hasti.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'BTitr';src:url('assets/BTitr.ttf') format('truetype');font-display:swap}
+:root{
+  --navy:#011F75;--blue:#056BE9;--turq:#7FCDE0;--gold:#FBB503;--cream:#FCF9D7;
+  --bg:#0a1328;--ink:#f4f6fb;--mute:#aab3c8;
+  --face-x:30vw;
+  font-family:Tahoma,'Segoe UI',system-ui,sans-serif;font-synthesis:none;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+.page{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 30% 40%,#13264a 0%,#0a1328 60%,#060b18 100%)}
+
+/* ---------- character stage ---------- */
+.stage{position:absolute;top:0;height:100%;aspect-ratio:16/9;left:calc(var(--face-x) - 50% * 1);
+  /* left is set in JS-free CSS below via width calc */}
+.rig{position:absolute;inset:0;transform-origin:50% 60%;
+  transform:translate3d(calc(var(--px,0)*-7px),calc(var(--py,0)*-4px),0) rotate(calc(var(--px,0)*-.6deg));
+  transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  animation:enter 1.1s cubic-bezier(.2,.7,.2,1) both;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+.rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .16s linear;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.rig img.on{opacity:1}
+.rig video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .45s ease;z-index:2;pointer-events:none}
+.rig video.on{opacity:1}
+.rig img.blink{transition:opacity .04s linear;z-index:5}
+.breath{position:absolute;inset:0;animation:breath 5.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.004)}}
+@keyframes enter{from{opacity:0;filter:brightness(.4);scale:1.04}to{opacity:1;filter:none;scale:1}}
+
+/* ---------- ui ---------- */
+.ui{position:absolute;inset:0;display:grid;grid-template-columns:minmax(400px,530px) 1fr;padding:0 6vw 0 4vw;pointer-events:none}
+.ui>*{pointer-events:auto}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(60% 55% at 86% 78%,rgba(251,181,3,.07),transparent 70%),radial-gradient(50% 50% at 92% 8%,rgba(5,107,233,.12),transparent 70%)}
+.stage{z-index:0}.ui,.top,.bubble,.foot{z-index:4}
+.top{position:absolute;top:0;inset-inline:0;height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw 0 6vw;z-index:5;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,11,24,.7),transparent)}
+.logo{height:58px;width:auto;display:block;filter:drop-shadow(0 4px 16px rgba(251,181,3,.28));animation:logoin .9s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes logoin{from{opacity:0;translate:0 -8px}to{opacity:1;translate:0 0}}
+.handle{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:30px;font-size:12.5px;color:#cfd6e6;direction:ltr;letter-spacing:.03em;text-decoration:none;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.25s}
+.handle:hover{border-color:rgba(251,181,3,.7);color:#fff}
+.handle i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.panel{grid-column:1;align-self:center;padding-top:44px;opacity:0;translate:0 14px;animation:rise .8s .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;translate:0 0}}
+.chip{font-family:'BTitr',Tahoma,sans-serif;display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--gold);padding:5px 13px;border-radius:30px;background:rgba(251,181,3,.1);border:1px solid rgba(251,181,3,.28);margin-bottom:16px}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px var(--gold)}
+h1{margin:0;font-family:'Hasti',Tahoma,sans-serif;font-weight:400;font-size:clamp(40px,4.8vw,68px);line-height:1.3;word-spacing:.14em}
+h1 em{font-style:normal;background:linear-gradient(180deg,#FDE52B,#FBB503);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin:10px 0 0;font-family:'BTitr',Tahoma,sans-serif;font-size:clamp(15px,1.25vw,18px);font-weight:400;color:#e6ebf6;display:flex;align-items:center;gap:12px}
+.role::before{content:"";width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent);flex:none}
+.lead{margin:14px 0 12px;font-size:14px;line-height:2;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:28px}
+.tags span{font-family:'BTitr',Tahoma,sans-serif;font-size:12px;padding:5px 12px;border-radius:30px;color:#dbe2f1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.sec{font-family:'BTitr',Tahoma,sans-serif;display:flex;align-items:center;gap:12px;font-size:12px;color:#b7c0d6;margin-bottom:12px}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
+.list{display:grid;gap:11px}
+.card{position:relative;display:flex;align-items:center;gap:15px;width:100%;padding:13px 15px;border-radius:18px;text-decoration:none;color:var(--ink);font:inherit;text-align:right;cursor:pointer;
+  border:1px solid transparent;
+  background:linear-gradient(rgba(13,23,46,.74),rgba(13,23,46,.74)) padding-box,linear-gradient(135deg,rgba(255,255,255,.26),rgba(251,181,3,.32) 55%,rgba(255,255,255,.07)) border-box;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.28);
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,background .28s}
+.card:hover,.card:focus-visible{transform:translateX(-7px);outline:0;box-shadow:0 14px 38px rgba(0,0,0,.35),0 0 0 1px rgba(251,181,3,.35);
+  background:linear-gradient(rgba(30,32,40,.78),rgba(30,32,40,.78)) padding-box,linear-gradient(135deg,#FDE52B,#FBB503 55%,rgba(251,181,3,.35)) border-box}
+.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#241700;
+  background:linear-gradient(145deg,#FDE52B,#FBB503 55%,#e39a00);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(251,181,3,.28)}
+.ico svg{width:23px;height:23px}
+.txt{flex:1;display:grid;gap:3px;min-width:0}
+.txt b{font-family:'BTitr',Tahoma,sans-serif;font-size:16px;font-weight:400;display:flex;align-items:center}
+.txt small{font-size:12px;color:#aeb8ce;line-height:1.7}
+.go{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--gold);border:1px solid rgba(255,255,255,.2);transition:.28s}
+.go svg{width:17px;height:17px;transition:transform .28s}
+.card:hover .go{background:var(--gold);color:#241700;border-color:var(--gold)}
+.card:hover .go svg{transform:translateX(-2px)}
+.soon{font-size:10px;padding:3px 8px;border-radius:20px;background:rgba(127,205,224,.16);color:var(--turq);margin-inline-start:8px;font-weight:600}
+
+.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .3s,margin .3s}
+.socials.open{max-height:110px;opacity:1;margin-top:11px}
+.socials a{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:16px;text-decoration:none;color:var(--ink);font-size:12px;
+  background:rgba(13,23,46,.7);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.22s}
+.socials a img{width:38px;height:38px;border-radius:10px;display:block;box-shadow:0 4px 12px rgba(0,0,0,.35)}.socials a b{font-family:'BTitr',Tahoma,sans-serif;font-weight:400}
+.socials a:hover,.socials a:focus-visible{border-color:var(--gold);background:rgba(251,181,3,.12);outline:0;transform:translateY(-3px)}
+
+.bubble.m{translate:-50% 0;white-space:nowrap;max-width:none;border-radius:16px}.bubble{position:absolute;max-width:220px;padding:12px 16px;border-radius:16px 16px 4px 16px;font-size:13px;line-height:1.9;
+  background:rgba(10,19,40,.78);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  opacity:0;scale:.92;transform-origin:100% 100%;transition:opacity .5s,scale .5s;pointer-events:none}
+.bubble.show{opacity:1;scale:1}
+.bubble::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:8px}
+.sound{position:absolute;top:22px;left:6vw;z-index:6;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--gold);padding:0;
+  background:rgba(13,23,46,.7);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.25s}
+.sound:hover,.sound:focus-visible{border-color:var(--gold);background:rgba(251,181,3,.14);outline:0}
+.sound svg{width:20px;height:20px}.sound .off{display:none}.sound.muted .on{display:none}.sound.muted .off{display:block;color:#8e99b3}
+.sound.wait::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--gold);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{opacity:.7;scale:.9}to{opacity:0;scale:1.35}}
+.foot{position:absolute;bottom:0;inset-inline:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw 0 6vw;font-size:11px;color:#79849d;pointer-events:none}
+.foot i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#6fd6a2;box-shadow:0 0 10px #6fd6a2;margin-inline-end:7px}
+.toast{position:fixed;bottom:70px;left:50%;translate:-50% 20px;padding:10px 18px;border-radius:30px;background:rgba(10,19,40,.92);border:1px solid rgba(255,255,255,.2);font-size:13px;opacity:0;transition:.3s;z-index:9;pointer-events:none}
+.toast.show{opacity:1;translate:-50% 0}
+
+/* ---------- mobile ---------- */
+@media (max-width:860px){
+  :root{--face-x:50vw}
+  .stage{top:0;height:46vh;left:calc(50vw - 46vh*16/9/2)}
+  .rig{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect;-webkit-mask-composite:source-in;
+       mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%)}
+  .ui{display:block;padding:0 18px}
+  .top{height:66px;padding:0 18px}
+  .logo{height:38px}.handle{font-size:11px;padding:5px 11px}
+  .panel{position:absolute;inset-inline:18px;bottom:48px;padding:0}
+  .chip,.lead,.sec{display:none}
+  h1{font-size:clamp(34px,10vw,46px)}
+  .role{font-size:13px;margin-top:6px}
+  .tags{flex-wrap:nowrap;overflow-x:auto;margin:12px -18px 14px;padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tags::-webkit-scrollbar{display:none}.tags span{flex:none;font-size:11.5px;padding:4px 11px}
+  .list{gap:8px}.card{padding:10px 12px;gap:12px;border-radius:16px}.ico{width:40px;height:40px;border-radius:12px}.ico svg{width:20px;height:20px}
+  .txt b{font-size:14px}.txt small{font-size:11px}.go{width:30px;height:30px}
+  .bubble{font-size:11.5px;padding:9px 12px}
+  .foot{padding:0 18px;font-size:10px}
+  .sound{top:12px;left:18px;width:38px;height:38px}
+}
+@media (max-height:700px) and (min-width:861px){.logo{height:44px}h1{font-size:44px}.lead{display:none}.panel{padding-top:30px}.tags{margin-top:14px;margin-bottom:18px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <div class="top"><img class="logo" src="assets/logo.webp" alt="خدمات دیجیتال محمد"></div>
+
+  <div class="stage" id="stage">
+    <div class="rig" id="rig"><div class="breath" id="breath">
+      <img data-pose="front" class="on" src="assets/front.webp" alt="محمد" fetchpriority="high">
+      <img data-pose="left"  src="assets/left.webp"  alt="" aria-hidden="true">
+      <img data-pose="right" src="assets/right.webp" alt="" aria-hidden="true">
+      <img data-pose="up"    src="assets/up.webp"    alt="" aria-hidden="true">
+      <img data-pose="down"  src="assets/down.webp"  alt="" aria-hidden="true">
+      <img data-pose="upleft"    src="assets/upleft.webp"    alt="" aria-hidden="true">
+      <img data-pose="upright"   src="assets/upright.webp"   alt="" aria-hidden="true">
+      <img data-pose="downleft"  src="assets/downleft.webp"  alt="" aria-hidden="true">
+      <img data-pose="downright" src="assets/downright.webp" alt="" aria-hidden="true">
+      <video id="idle" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" src="assets/idle.mp4"></video>
+      <img data-blink="front" class="blink" src="assets/blink.webp" alt="" aria-hidden="true">
+      <img data-blink="left"  class="blink" src="assets/blink-left.webp"  alt="" aria-hidden="true">
+      <img data-blink="right" class="blink" src="assets/blink-right.webp" alt="" aria-hidden="true">
+    </div></div>
+  </div>
+
+  <div class="ui">
+    <section class="panel">
+      <div class="chip"><i></i>خوش آمدید</div>
+      <h1>سلام، من <em>محمدم</em></h1>
+      <p class="role">صاحب کسب‌وکار خدمات دیجیتال محمد</p>
+      <p class="lead">کل خدمات دیجیتال رو یک‌جا زیر نظر دارم:</p>
+      <div class="tags"><span>کافی‌نت</span><span>کامپیوتر</span><span>موبایل</span><span>هوش مصنوعی</span><span>تولید محتوا</span><span>خدمات رسانه‌ای</span></div>
+      <div class="sec">از کجا شروع کنیم؟</div>
+      <div class="list" id="list"></div>
+      <div class="socials" id="socials"></div>
+    </section>
+  </div>
+  <button class="sound wait" id="sound" type="button" aria-label="قطع و وصل صدا"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
+  <div class="foot"><span>© 2026 خدمات دیجیتال محمد</span><span><i></i>آنلاین</span></div>
+  <div class="toast" id="toast"></div>
+</main>
+
+<script>
+/* ====== تنظیمات: لینک‌ها را اینجا عوض کن ====== */
+const AUDIO_LOOP = true;   // true = صدا تکرار شود
+const LINKS = {
+  main:    'https://www.pcmohqm.ir',
+  support: 'https://pcmohqm-coder.github.io/pcmohqm/',
+  socials: [
+    {name:'اینستاگرام', handle:'@pc_mohqm', href:'https://instagram.com/pc_mohqm', icon:'ig'},
+    {name:'تلگرام',     handle:'@pc_mohqm', href:'https://t.me/pc_mohqm',          icon:'tg'},
+    {name:'ایتا',       handle:'@pc_mohqm', href:'https://eitaa.com/pc_mohqm',     icon:'ei'},
+    {name:'روبیکا',     handle:'@pc_mohqm', href:'https://rubika.ir/pc_mohqm',     icon:'ru'}
+  ]
+};
+/* ============================================== */
+
+const I={
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>',
+  head:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5v-1.5a7.5 7.5 0 0 1 15 0v1.5"/><rect x="3" y="13" width="4" height="6.5" rx="2"/><rect x="17" y="13" width="4" height="6.5" rx="2"/><path d="M19 19.5c0 1.4-1.6 2-4 2h-2"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="m8.3 10.8 7.4-3.6M8.3 13.2l7.4 3.6"/></svg>',
+  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"/></svg>'
+};
+const $=id=>document.getElementById(id);
+const list=$('list'),socials=$('socials'),toast=$('toast');
+function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),1800)}
+
+const cards=[
+  {k:'main',   t:'سایت اصلی',     d:'کلی امکانات بیشتر، نمونه‌کارها و ...', i:I.globe, href:LINKS.main},
+  {k:'support',t:'سایت پشتیبانی', d:'معرفی خدمات، درباره ما و ...',        i:I.head,  href:LINKS.support},
+  {k:'social', t:'صفحات مجازی',   d:'اینستاگرام، تلگرام، ایتا، روبیکا',      i:I.users}
+];
+cards.forEach(c=>{
+  const el=document.createElement(c.href?'a':'button');
+  el.className='card';el.dataset.k=c.k;
+  if(c.href){el.href=c.href}
+  el.innerHTML=`<span class="ico">${c.i}</span><span class="txt"><b>${c.t}${(!c.href&&c.k==='support')?'<span class="soon">به‌زودی</span>':''}</b><small>${c.d}</small></span><span class="go">${I.go}</span>`;
+  if(c.k==='support'&&!c.href)el.addEventListener('click',()=>showToast('سایت پشتیبانی به‌زودی راه‌اندازی می‌شود'));
+  if(c.k==='social')el.addEventListener('click',()=>socials.classList.toggle('open'));
+  list.appendChild(el);
+});
+const SI={ig:'assets/ig.png',tg:'assets/tg.png',ei:'assets/ei.png',ru:'assets/ru.png'};
+LINKS.socials.forEach(s=>{const a=document.createElement('a');a.href=s.href;a.target='_blank';a.rel='noopener';a.dataset.k='social';a.innerHTML=`<img src="${SI[s.icon]}" alt="" width="38" height="38"><b>${s.name}</b>`;socials.appendChild(a)});
+
+/* ====== حرکت شخصیت ====== */
+const root=document.documentElement,stage=$('stage');
+const imgs=[...document.querySelectorAll('.rig img[data-pose]')];
+const blinks={};document.querySelectorAll('img[data-blink]').forEach(i=>blinks[i.dataset.blink]=i);
+let pose='front',idleT=null,mobile=false;
+
+function layout(){
+  mobile=innerWidth<=860;
+  const h=mobile?innerHeight*.46:innerHeight, w=h*16/9;
+  stage.style.height=h+'px';stage.style.width=w+'px';
+  const cx=mobile?innerWidth/2:innerWidth*.31;
+  stage.style.left=(cx-w/2)+'px';
+  // نقطه‌ی صورت در تصویر
+  const r={x:cx,y:h*.42};
+  layout.face=r;
+}
+const idle=$('idle');let idleOn=false,idleWait=null;
+function idleStart(){
+  clearTimeout(idleWait);
+  idleWait=setTimeout(()=>{
+    if(pose!=='front')return;
+    idle.currentTime=0;
+    const pr=idle.play();
+    const show=()=>{if(pose==='front'){idle.classList.add('on');idleOn=true}};
+    if(pr&&pr.then)pr.then(show).catch(()=>{});else show();
+  },350);
+}
+function idleStop(){
+  clearTimeout(idleWait);
+  if(!idleOn)return;idleOn=false;idle.classList.remove('on');
+  setTimeout(()=>{if(!idleOn)idle.pause()},480);
+}
+function setPose(p){
+  if(p===pose)return;pose=p;
+  imgs.forEach(i=>i.classList.toggle('on',i.dataset.pose===p));
+  if(p==='front')idleStart();else idleStop();
+}
+function look(px,py){
+  const f=layout.face,rx=Math.max(220,innerWidth*.22),ry=Math.max(160,innerHeight*.22);
+  const dx=(px-f.x)/rx, dy=(py-f.y)/ry;
+  root.style.setProperty('--px',Math.max(-1,Math.min(1,dx)).toFixed(3));
+  root.style.setProperty('--py',Math.max(-1,Math.min(1,dy)).toFixed(3));
+  const ax=Math.min(1.5,Math.abs(dx)),ay=Math.min(1.5,Math.abs(dy));
+  const hx=ax>.28, vy=ay>.35;
+  if(!hx&&!vy)return setPose('front');
+  const H=dx<0?'left':'right', V=dy<0?'up':'down';
+  if(hx&&vy&&Math.min(ax,ay)/Math.max(ax,ay)>.55)return setPose(V+H);
+  if(hx&&(!vy||ax>=ay))return setPose(H);
+  setPose(V);
+}
+function onMove(x,y){look(x,y);clearTimeout(idleT);idleT=setTimeout(()=>{setPose('front');root.style.setProperty('--px',0);root.style.setProperty('--py',0)},3500)}
+addEventListener('pointermove',e=>onMove(e.clientX,e.clientY),{passive:true});
+addEventListener('pointerdown',e=>onMove(e.clientX,e.clientY),{passive:true});
+document.querySelectorAll('.card,.socials a').forEach(el=>{
+  const go=()=>{const r=el.getBoundingClientRect();onMove(r.left+r.width/2,r.top+r.height/2)};
+  el.addEventListener('pointerenter',go);el.addEventListener('focus',go);
+});
+addEventListener('resize',layout);layout();
+
+/* پلک‌زدن: رو‌به‌رو، چپ و راست */
+function blink(){
+  const b=blinks[pose];
+  if(b){
+    b.classList.add('on');
+    setTimeout(()=>b.classList.remove('on'),130);
+    if(Math.random()<.22)setTimeout(()=>{const c=blinks[pose];if(c){c.classList.add('on');setTimeout(()=>c.classList.remove('on'),110)}},300);
+  }
+  setTimeout(blink,2200+Math.random()*3300);
+}
+/* ====== صدا: پخش خودکار؛ اگر مرورگر اجازه نداد، با اولین کلیک/لمس شروع می‌شود ====== */
+const music=new Audio('assets/voice.mp3');music.preload='auto';music.loop=AUDIO_LOOP;
+const sbtn=$('sound');
+function syncBtn(){sbtn.classList.toggle('muted',music.muted||music.ended||music.paused&&!sbtn.classList.contains('wait'))}
+function startMusic(){
+  const pr=music.play();
+  const ok=()=>{sbtn.classList.remove('wait');syncBtn();['pointerdown','touchend','keydown','click'].forEach(e=>removeEventListener(e,gesture,true))};
+  if(pr&&pr.then)pr.then(ok).catch(()=>{});else ok();
+}
+function gesture(e){if(sbtn.contains(e.target))return;startMusic()}
+['pointerdown','touchend','keydown','click'].forEach(e=>addEventListener(e,gesture,true));
+sbtn.addEventListener('click',()=>{
+  if(sbtn.classList.contains('wait')){startMusic();return}
+  if(music.ended){music.currentTime=0;music.muted=false;music.play();syncBtn();return}
+  music.muted=!music.muted;if(!music.muted&&music.paused)music.play();syncBtn();
+});
+music.addEventListener('ended',syncBtn);music.addEventListener('play',syncBtn);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause();else if(!sbtn.classList.contains('wait')&&!music.ended&&!music.muted)music.play().catch(()=>{})});
+startMusic();
+setTimeout(blink,1800);
+setTimeout(idleStart,900);
+</script>
+</body>
+</html>
